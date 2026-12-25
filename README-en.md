@@ -57,17 +57,17 @@ import (
 )
 
 oauth := &co.Config{
-  ClientID:     "WVpHNkENUL9CBbDjGO_po9tfG02XW2Z-X54M4LObfDs",     // your app client id
-  ClientSecret: "DdJNhsopKxAWDHjqjI1rpQZW17Fp6GXrHhC0IgwdXag", // your app client secret
+  ClientID:     "YOUR_CLIENT_ID",     // your app client id
+  ClientSecret: "YOUR_CLIENT_SECRET", // your app client secret
   Endpoint:     shoplazza.Endpoint,
-  RedirectURI:  "https://6f1e-123-58-221-57.ngrok.io/oauth_sdk/redirect_uri",      // your app redirect uri, you need to replace the 6f1e-123-58-221-57.ngrok.io with your service domain, and ensure that the domain name is externally accessible
+  RedirectURI:  "https://your-app.example.com/oauth_sdk/redirect_uri",      // your app redirect uri, you need to replace the your-app.example.com with your service domain, and ensure that the domain name is externally accessible
   Scopes:       []string{"read_shop", "write_shop"}, // the permissions you want
 }
 ```
 4、Fill in the correct App Uri path and Redirect Uri path
 ```go
 // app uri path
-// if your redirect uri is 'https://6f1e-123-58-221-57.ngrok.io/oauth_sdk/app_uri', the app uri path will be '/oauth_sdk/app_uri'
+// if your redirect uri is 'https://your-app.example.com/oauth_sdk/app_uri', the app uri path will be '/oauth_sdk/app_uri'
 r.GET("/oauth_sdk/app_uri", func(c *gin.Context) {
     params := getParams(c)
     var opts []co.AuthCodeOption
@@ -76,7 +76,7 @@ r.GET("/oauth_sdk/app_uri", func(c *gin.Context) {
 ```
 ```go
 // redirect uri path
-// if your redirect uri is 'https://6f1e-123-58-221-57.ngrok.io/oauth_sdk/redirect_uri', the redirect uri path will be '/oauth_sdk/redirect_uri'
+// if your redirect uri is 'https://your-app.example.com/oauth_sdk/redirect_uri', the redirect uri path will be '/oauth_sdk/redirect_uri'
 r.GET("/oauth_sdk/redirect_uri", func(c *gin.Context) {
     params := getParams(c)
     token, err := oauth.Exchange(context.Background(), params.Get("shop"), params.Get("code"))
@@ -111,9 +111,9 @@ If you have development store, go to  [Partner Center](https://partners.shoplazz
 The page responds to the normal authorization result:
 ```json
 {
-    "AccessToken": "lzhOS5Gl3tfVDSQZ8pBVQuMyCD24PMp9sUGZXMtW3b4",
+    "AccessToken": "YOUR_ACCESS_TOKEN",
     "TokenType": "Bearer",
-    "RefreshToken": "Um8UXkriF_5-naBX0cYw31c-jiCdKBi1v-hPnY7DMdg",
+    "RefreshToken": "YOUR_REFRESH_TOKEN",
     "ExpiresAt": "2023-03-24T15:37:18+08:00",
     "StoreInfo": {
         "ID": "168705",
@@ -123,7 +123,7 @@ The page responds to the normal authorization result:
 }
 ```
 
-If you encounter the following page, you need to replace the 6f1e-123-58-221-57.ngrok.io with your service domain!!!
+If you encounter the following page, you need to replace the your-app.example.com with your service domain!!!
 ![报错图片](https://cdn.shoplazza.com/59c635bd81b66755ab9a64d698af0900.jpg)
 
 ##  3. <a name='dir'></a>The directory structure
@@ -169,10 +169,10 @@ import (
 )
 
 oauth := &co.Config{
-    ClientID:     "s1Ip1WxpoEAHtPPzGiP2rK2Az-P07Nie7V97hRKigl4",
-    ClientSecret: "0LFJcNqVb2Z1nVt9xT72vOo0sTWd6j8wVX60Y5xdzZZ",
+    ClientID:     "YOUR_CLIENT_ID",
+    ClientSecret: "YOUR_CLIENT_SECRET",
     Endpoint:     shoplazza.Endpoint,
-    RedirectURI:  "https://3830-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    RedirectURI:  "https://your-app.example.com/oauth_sdk/redirect_uri/",
     Scopes:       []string{"read_shop"},
 }
 var opts []AuthCodeOption
@@ -198,10 +198,10 @@ import (
 )
 
 oauth := &co.Config{
-    ClientID:     "s1Ip1WxpoEAHtPPzGiP2rK2Az-P07Nie7V97hRKigl4",
-    ClientSecret: "0LFJcNqVb2Z1nVt9xT72vOo0sTWd6j8wVX60Y5xdzZZ",
+    ClientID:     "YOUR_CLIENT_ID",
+    ClientSecret: "YOUR_CLIENT_SECRET",
     Endpoint:     shoplazza.Endpoint,
-    RedirectURI:  "https://3830-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    RedirectURI:  "https://your-app.example.com/oauth_sdk/redirect_uri/",
     Scopes:       []string{"read_shop"},
 }
 
@@ -252,10 +252,10 @@ import (
 )
 
 oauth := &co.Config{
-    ClientID:     "s1Ip1WxpoEAHtPPzGiP2rK2Az-P07Nie7V97hRKigl4",
-    ClientSecret: "0LFJcNqVb2Z1nVt9xT72vOo0sTWd6j8wVX60Y5xdzZZ",
+    ClientID:     "YOUR_CLIENT_ID",
+    ClientSecret: "YOUR_CLIENT_SECRET",
     Endpoint:     shoplazza.Endpoint,
-    RedirectURI:  "https://3830-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    RedirectURI:  "https://your-app.example.com/oauth_sdk/redirect_uri/",
     Scopes:       []string{"read_shop"},
 }
 token, err := oauth.Exchange(context.Background(),"xxx.myshoplaza.com", "code"))
@@ -272,10 +272,10 @@ import (
 )
 
 oauth := &co.Config{
-    ClientID:     "s1Ip1WxpoEAHtPPzGiP2rK2Az-P07Nie7V97hRKigl4",
-    ClientSecret: "0LFJcNqVb2Z1nVt9xT72vOo0sTWd6j8wVX60Y5xdzZZ",
+    ClientID:     "YOUR_CLIENT_ID",
+    ClientSecret: "YOUR_CLIENT_SECRET",
     Endpoint:     shoplazza.Endpoint,
-    RedirectURI:  "https://3830-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    RedirectURI:  "https://your-app.example.com/oauth_sdk/redirect_uri/",
     Scopes:       []string{"read_shop"},
 }
 token, err := oauth.RefreshToken(context.Background(), "xxx.myshoplaza.com", "refresh token")
@@ -355,10 +355,10 @@ import (
 )
 
 oauth := &co.Config{
-  ClientID:     "WVpHNkENUL9CBbDjGO_po9tfG02XW2Z-X54M4LObfDs",     // your app client id
-  ClientSecret: "DdJNhsopKxAWDHjqjI1rpQZW17Fp6GXrHhC0IgwdXag", // your app client secret
+  ClientID:     "YOUR_CLIENT_ID",     // your app client id
+  ClientSecret: "YOUR_CLIENT_SECRET", // your app client secret
   Endpoint:     shoplazza.Endpoint,
-  RedirectURI:  "https://6f1e-123-58-221-57.ngrok.io/oauth_sdk/redirect_uri",      // your app redirect uri, you need to replace the 6f1e-123-58-221-57.ngrok.io with your service domain, and ensure that the domain name is externally accessible
+  RedirectURI:  "https://your-app.example.com/oauth_sdk/redirect_uri",      // your app redirect uri, you need to replace the your-app.example.com with your service domain, and ensure that the domain name is externally accessible
   Scopes:       []string{"read_shop", "write_shop"}, // the permissions you want
 }
 ```

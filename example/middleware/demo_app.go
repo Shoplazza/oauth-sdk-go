@@ -3,9 +3,9 @@ package main
 import (
 	"time"
 
-	"github.com/gin-gonic/gin"
 	co "github.com/Shoplazza/oauth-sdk-go"
 	"github.com/Shoplazza/oauth-sdk-go/shoplazza"
+	"github.com/gin-gonic/gin"
 )
 
 type Token struct {
@@ -18,19 +18,19 @@ type Token struct {
 
 func main() {
 	oauth := &co.Config{
-		ClientID:     "WVpHNkENUL9CBbDjGO_po9tfG02XW2Z-X54M4LObfDs", // your app client id
-		ClientSecret: "DdJNhsopKxAWDHjqjI1rpQZW17Fp6GXrHhC0IgwdXag", // your app client secret
+		ClientID:     "YOUR_CLIENT_ID",     // your app client id
+		ClientSecret: "YOUR_CLIENT_SECRET", // your app client secret
 		Endpoint:     shoplazza.Endpoint,
-		RedirectURI:  "https://6f1e-123-58-221-57.ngrok.io/oauth_sdk/redirect_uri", // your app redirect uri, you need to replace the 6f1e-123-58-221-57.ngrok.io with your service domain
-		Scopes:       []string{"read_shop", "write_shop"},                          // []string{"scope1", "scope2"}
+		RedirectURI:  "https://your-app.example.com/oauth_sdk/redirect_uri", // your app redirect uri, you need to replace the your-app.example.com with your service domain
+		Scopes:       []string{"read_shop", "write_shop"},                   // []string{"scope1", "scope2"}
 	}
 
 	oauthMid := co.NewGinMiddleware(oauth)
 	// app uri endpoint
-	// if your redirect uri is 'https://6f1e-123-58-221-57.ngrok.io/oauth_sdk/app_uri', the app uri endpoint will be /oauth_sdk/app_uri
+	// if your redirect uri is 'https://your-app.example.com/oauth_sdk/app_uri', the app uri endpoint will be /oauth_sdk/app_uri
 	oauthMid.SetRequestPath("/oauth_sdk/app_uri")
 	// redirect uri endpoint
-	// if your redirect uri is 'https://6f1e-123-58-221-57.ngrok.io/oauth_sdk/redirect_uri', the redirect uri endpoint will be /oauth_sdk/redirect_uri
+	// if your redirect uri is 'https://your-app.example.com/oauth_sdk/redirect_uri', the redirect uri endpoint will be /oauth_sdk/redirect_uri
 	oauthMid.SetCallbackPath("/oauth_sdk/redirect_uri")
 	oauthMid.IgnoreState()
 

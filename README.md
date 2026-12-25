@@ -57,17 +57,17 @@ import (
 )
 
 oauth := &co.Config{
-  ClientID:     "WVpHNkENUL9CBbDjGO_po9tfG02XW2Z-X54M4LObfDs", // App的ClientId
-  ClientSecret: "DdJNhsopKxAWDHjqjI1rpQZW17Fp6GXrHhC0IgwdXag", // App的ClientSecret
+  ClientID:     "YOUR_CLIENT_ID", // App的ClientId
+  ClientSecret: "YOUR_CLIENT_SECRET", // App的ClientSecret
   Endpoint:     shoplazza.Endpoint,
-  RedirectURI:  "https://6f1e-123-58-221-57.ngrok.io/oauth_sdk/redirect_uri", // App的RedirectUri, 你需要把域名 6f1e-123-58-221-57.ngrok.io 换成自己服务的域名，并且保证域名是对外可访问的
+  RedirectURI:  "https://your-app.example.com/oauth_sdk/redirect_uri", // App的RedirectUri, 你需要把域名 your-app.example.com 换成自己服务的域名，并且保证域名是对外可访问的
   Scopes:       []string{"read_shop", "write_shop"},                          // 想要申请的权限
 }
 ```
 4、填入正确的App Uri path和Redirect Uri path
 ```go
 // app uri path
-// 如果你完整的AppUri是 'https://6f1e-123-58-221-57.ngrok.io/oauth_sdk/app_uri', 那app uri path就是 '/oauth_sdk/app_uri'
+// 如果你完整的AppUri是 'https://your-app.example.com/oauth_sdk/app_uri', 那app uri path就是 '/oauth_sdk/app_uri'
 r.GET("/oauth_sdk/app_uri", func(c *gin.Context) {
     params := getParams(c)
     var opts []co.AuthCodeOption
@@ -76,7 +76,7 @@ r.GET("/oauth_sdk/app_uri", func(c *gin.Context) {
 ```
 ```go
 // redirect uri path
-// 如果你完整的RedirectUri是 'https://6f1e-123-58-221-57.ngrok.io/oauth_sdk/redirect_uri', 那app uri path就是 '/oauth_sdk/redirect_uri'
+// 如果你完整的RedirectUri是 'https://your-app.example.com/oauth_sdk/redirect_uri', 那app uri path就是 '/oauth_sdk/redirect_uri'
 r.GET("/oauth_sdk/redirect_uri", func(c *gin.Context) {
     params := getParams(c)
     token, err := oauth.Exchange(context.Background(), params.Get("shop"), params.Get("code"))
@@ -111,9 +111,9 @@ go run demo_app.go
 正常授权结果后页面会返回:
 ```json
 {
-    "AccessToken": "lzhOS5Gl3tfVDSQZ8pBVQuMyCD24PMp9sUGZXMtW3b4",
+    "AccessToken": "YOUR_ACCESS_TOKEN",
     "TokenType": "Bearer",
-    "RefreshToken": "Um8UXkriF_5-naBX0cYw31c-jiCdKBi1v-hPnY7DMdg",
+    "RefreshToken": "YOUR_REFRESH_TOKEN",
     "ExpiresAt": "2023-03-24T15:37:18+08:00",
     "StoreInfo": {
         "ID": "168705",
@@ -123,7 +123,7 @@ go run demo_app.go
 }
 ```
 
-如果你遇到以下页面，你需要把域名 `6f1e-123-58-221-57.ngrok.io` 换成自己服务可访问的域名!!!
+如果你遇到以下页面，你需要把域名 `your-app.example.com` 换成自己服务可访问的域名!!!
 ![报错图片](https://cdn.shoplazza.com/59c635bd81b66755ab9a64d698af0900.jpg)
 
 ##  3. <a name='dir'></a>目录结构
@@ -169,10 +169,10 @@ import (
 )
 
 oauth := &co.Config{
-    ClientID:     "s1Ip1WxpoEAHtPPzGiP2rK2Az-P07Nie7V97hRKigl4",
-    ClientSecret: "0LFJcNqVb2Z1nVt9xT72vOo0sTWd6j8wVX60Y5xdzZZ",
+    ClientID:     "YOUR_CLIENT_ID",
+    ClientSecret: "YOUR_CLIENT_SECRET",
     Endpoint:     shoplazza.Endpoint,
-    RedirectURI:  "https://3830-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    RedirectURI:  "https://your-app.example.com/oauth_sdk/redirect_uri/",
     Scopes:       []string{"read_shop"},
 }
 var opts []AuthCodeOption
@@ -197,10 +197,10 @@ import (
 )
 
 oauth := &co.Config{
-    ClientID:     "s1Ip1WxpoEAHtPPzGiP2rK2Az-P07Nie7V97hRKigl4",
-    ClientSecret: "0LFJcNqVb2Z1nVt9xT72vOo0sTWd6j8wVX60Y5xdzZZ",
+    ClientID:     "YOUR_CLIENT_ID",
+    ClientSecret: "YOUR_CLIENT_SECRET",
     Endpoint:     shoplazza.Endpoint,
-    RedirectURI:  "https://3830-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    RedirectURI:  "https://your-app.example.com/oauth_sdk/redirect_uri/",
     Scopes:       []string{"read_shop"},
 }
 
@@ -250,10 +250,10 @@ import (
 )
 
 oauth := &co.Config{
-    ClientID:     "s1Ip1WxpoEAHtPPzGiP2rK2Az-P07Nie7V97hRKigl4",
-    ClientSecret: "0LFJcNqVb2Z1nVt9xT72vOo0sTWd6j8wVX60Y5xdzZZ",
+    ClientID:     "YOUR_CLIENT_ID",
+    ClientSecret: "YOUR_CLIENT_SECRET",
     Endpoint:     shoplazza.Endpoint,
-    RedirectURI:  "https://3830-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    RedirectURI:  "https://your-app.example.com/oauth_sdk/redirect_uri/",
     Scopes:       []string{"read_shop"},
 }
 token, err := oauth.Exchange(context.Background(),"xxx.myshoplaza.com", "code"))
@@ -269,10 +269,10 @@ import (
 )
 
 oauth := &co.Config{
-    ClientID:     "s1Ip1WxpoEAHtPPzGiP2rK2Az-P07Nie7V97hRKigl4",
-    ClientSecret: "0LFJcNqVb2Z1nVt9xT72vOo0sTWd6j8wVX60Y5xdzZZ",
+    ClientID:     "YOUR_CLIENT_ID",
+    ClientSecret: "YOUR_CLIENT_SECRET",
     Endpoint:     shoplazza.Endpoint,
-    RedirectURI:  "https://3830-43-230-206-233.ngrok.io/oauth_sdk/redirect_uri/",
+    RedirectURI:  "https://your-app.example.com/oauth_sdk/redirect_uri/",
     Scopes:       []string{"read_shop"},
 }
 token, err := oauth.RefreshToken(context.Background(), "xxx.myshoplaza.com", "refresh token")
@@ -358,10 +358,10 @@ import (
 )
 
 oauth := &co.Config{
-  ClientID:     "WVpHNkENUL9CBbDjGO_po9tfG02XW2Z-X54M4LObfDs", // App的ClientId
-  ClientSecret: "DdJNhsopKxAWDHjqjI1rpQZW17Fp6GXrHhC0IgwdXag", // App的ClientSecret
+  ClientID:     "YOUR_CLIENT_ID", // App的ClientId
+  ClientSecret: "YOUR_CLIENT_SECRET", // App的ClientSecret
   Endpoint:     shoplazza.Endpoint,
-  RedirectURI:  "https://6f1e-123-58-221-57.ngrok.io/oauth_sdk/redirect_uri", // App的RedirectUri, 你需要把域名 6f1e-123-58-221-57.ngrok.io 换成自己服务可访问的域名
+  RedirectURI:  "https://your-app.example.com/oauth_sdk/redirect_uri", // App的RedirectUri, 你需要把域名 your-app.example.com 换成自己服务可访问的域名
   Scopes:       []string{"read_shop", "write_shop"},                          // 想要申请的权限
 }
 ```
